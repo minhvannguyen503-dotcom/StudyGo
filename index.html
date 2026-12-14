@@ -1,0 +1,3362 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyGo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f5ef;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    border-bottom: 1px solid #ddd;
+    background: #fff;
+    position: relative;
+    z-index: 1000;
+}
+
+/* LOGO */
+
+.logo-link {
+    text-decoration: none;
+}
+
+.logo {
+    cursor: pointer;
+}
+
+.logo-name {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #004c50;
+}
+
+.logo-name span {
+    color: #ed789c;
+}
+
+.logo-subtitle {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #657681;
+    margin-top: 2px;
+}
+
+/* ================= NAVIGATION ================= */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    height: 100%;
+}
+
+.nav-link {
+    position: relative;
+    text-decoration: none;
+    color: #657681;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 15px 8px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #004c50;
+}
+
+/* GẠCH XANH */
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #19cbb5;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ================= DROPDOWN ÔN TẬP ================= */
+
+.dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* KHUNG MENU */
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 0;
+
+    width: 185px;
+    background: #ffffff;
+
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+    padding: 10px 0;
+
+    display: flex;
+    flex-direction: column;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+
+    z-index: 9999;
+}
+
+/* CÁC MỤC NHỎ */
+
+.dropdown-menu a {
+    display: block;
+    text-decoration: none;
+    color: #555;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    padding: 12px 20px;
+
+    transition: all 0.2s ease;
+}
+
+/* HIỆU ỨNG RÊ CHUỘT */
+
+.dropdown-menu a:hover {
+    background: #f0f8f6;
+    color: #004c50;
+}
+
+/* HIỆN MENU */
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* ================= BANNER ================= */
+
+.hero-banner {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+.hero-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* ================= HẠT GIỐNG ================= */
+
+.seed-section {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: #073f3e;
+}
+
+.seed-container {
+    width: 100%;
+    background: #fffdfa;
+    border: 1px solid #dce8e4;
+    border-radius: 46px;
+    padding: 48px 52px 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.seed-container h1 {
+    font-size: clamp(36px, 4vw, 66px);
+    font-weight: 800;
+    margin: 0 0 12px;
+    letter-spacing: -3px;
+}
+
+.seed-subtitle {
+    color: #667d83;
+    font-size: 18px;
+    margin: 0 0 32px;
+    line-height: 1.6;
+}
+
+.seed-layout {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    gap: 20px;
+    align-items: center;
+}
+
+.seed-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.xp-card,
+.streak-card {
+    background: #e5f4f0;
+    border: 1px solid #cfe6df;
+    border-radius: 25px;
+    padding: 29px 30px;
+    box-sizing: border-box;
+}
+
+/* TIẾN ĐỘ XP */
+
+.xp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.xp-percent {
+    background: #fffdfa;
+    padding: 13px 17px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.xp-bar {
+    height: 11px;
+    background: #b8d9d3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.xp-progress {
+    height: 100%;
+    width: 0%;
+    background: #00a99d;
+    border-radius: 20px;
+}
+
+.growth-levels {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    text-align: center;
+    gap: 5px;
+}
+
+.level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #627b80;
+    font-size: 12px;
+}
+
+.level-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 17px;
+    background: transparent;
+}
+
+.level.active .level-icon {
+    background: #073f3e;
+    color: white;
+    border: 6px solid #a9e1d7;
+}
+
+.level.active {
+    color: #073f3e;
+}
+
+/* CHUỖI NGÀY HỌC */
+
+.streak-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 145px;
+}
+
+.fire-icon {
+    font-size: 48px;
+    color: #bdbdb1;
+}
+
+.streak-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.streak-number {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.streak-number strong {
+    font-size: 52px;
+    line-height: 1;
+}
+
+.streak-number b {
+    font-size: 17px;
+}
+
+.streak-info p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+.week-days {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #607b80;
+}
+
+.day i {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #dceeea;
+    display: block;
+}
+
+.day i.today {
+    background: transparent;
+    border: 2px dashed #ff9b23;
+    box-sizing: border-box;
+}
+
+/* HÌNH MINH HỌA */
+
+.seed-visual {
+    position: relative;
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.seed-svg {
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    z-index: 1;
+}
+
+.sun-glow {
+    position: absolute;
+    top: 10%;
+    right: 25%;
+    width: 100px;
+    height: 100px;
+    background: #fff3d3;
+    filter: blur(35px);
+    border-radius: 50%;
+}
+
+/* ================= CHỌN NỘI DUNG HỌC ================= */
+
+.learning-section {
+    width: 100%;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.learning-title {
+    font-size: clamp(32px, 4vw, 54px);
+    color: #064b49;
+    font-weight: 800;
+    margin: 0 0 22px;
+    letter-spacing: -2px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* KHUNG THẺ */
+
+.learning-card {
+    display: block;
+    text-decoration: none;
+    color: #073f3e;
+    background: #fffdfa;
+    border: 1px solid #d9e5e1;
+    border-radius: 27px;
+    padding: 10px;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* HIỆU ỨNG RÊ CHUỘT */
+
+.learning-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 16px 35px rgba(0, 75, 70, 0.13);
+    border-color: #80c9bd;
+}
+
+/* HIỆU ỨNG KHI NHẤN */
+
+.learning-card:active {
+    transform: translateY(-3px) scale(0.99);
+}
+
+/* HÌNH ẢNH */
+
+.learning-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 19px;
+    background: #edf4ef;
+}
+
+.learning-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.learning-card:hover .learning-image img {
+    transform: scale(1.035);
+}
+
+/* NỘI DUNG */
+
+.learning-content {
+    padding: 16px 10px 35px;
+    position: relative;
+}
+
+.learning-content h2 {
+    font-size: clamp(17px, 1.8vw, 27px);
+    font-weight: 800;
+    margin: 0 0 12px;
+    letter-spacing: -1px;
+}
+
+.learning-content p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #60747a;
+    margin: 0;
+}
+
+/* MŨI TÊN */
+
+.card-arrow {
+    position: absolute;
+    right: 10px;
+    bottom: 0;
+    font-size: 22px;
+    color: #00b9a9;
+    transition: transform 0.3s ease;
+}
+
+.learning-card:hover .card-arrow {
+    transform: translateX(6px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .seed-container {
+        padding: 30px 22px;
+        border-radius: 28px;
+    }
+
+    .seed-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .seed-visual {
+        min-height: 220px;
+    }
+
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .header {
+        height: auto;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .navbar {
+        gap: 12px;
+        max-width: 100%;
+        overflow-x: auto;
+        height: auto;
+    }
+
+    .nav-link {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .dropdown {
+        height: auto;
+    }
+
+    .dropdown-menu {
+        top: 100%;
+        width: 160px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .seed-container {
+        padding: 25px 14px;
+    }
+
+    .seed-subtitle {
+        font-size: 14px;
+    }
+
+    .xp-card,
+    .streak-card {
+        padding: 20px 12px;
+        border-radius: 18px;
+    }
+
+    .growth-levels {
+        gap: 2px;
+    }
+
+    .level {
+        font-size: 9px;
+    }
+
+    .level-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 12px;
+    }
+
+    .level.active .level-icon {
+        border-width: 4px;
+    }
+
+    .streak-card {
+        flex-wrap: wrap;
+    }
+
+    .streak-number strong {
+        font-size: 40px;
+    }
+
+    .streak-number b {
+        font-size: 14px;
+    }
+
+    .week-days {
+        width: 100%;
+        justify-content: space-between;
+        gap: 3px;
+    }
+
+    .day i {
+        width: 30px;
+        height: 30px;
+    }
+
+    .learning-section {
+        padding: 20px 10px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .learning-title {
+        font-size: 34px;
+    }
+
+    .learning-content h2 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <!-- LOGO -->
+    <a href="index.html" class="logo-link">
+        <div class="logo">
+            <div class="logo-name">
+                StudyGo<span>.</span>
+            </div>
+
+            <div class="logo-subtitle">
+                YOUR LEARNING CENTER
+            </div>
+        </div>
+    </a>
+
+    <!-- MENU -->
+    <nav class="navbar">
+
+        <a href="index.html" class="nav-link">Trang chủ</a>
+
+        <a href="lotrinh.html" class="nav-link">Lộ trình</a>
+
+        <!-- MENU ÔN TẬP -->
+        <div class="dropdown">
+
+            <a href="#" class="nav-link">
+                Ôn tập
+            </a>
+
+            <div class="dropdown-menu">
+
+                <a href="toanhoc.html">Toán học</a>
+
+                <a href="vatli.html">Vật lí</a>
+
+                <a href="tinhoc.html">Tin học</a>
+
+                <a href="nguvan.html">Ngữ văn</a>
+
+                <a href="lichsu.html">Lịch sử</a>
+
+                <a href="diali.html">Địa lí</a>
+
+                <a href="tienganh.html">Tiếng Anh</a>
+
+                <a href="sinhhoc.html">Sinh học</a>
+
+                <a href="gdqp.html">GDQP</a>
+
+            </div>
+
+        </div>
+
+        <a href="hoclieu.html" class="nav-link">Học liệu</a>
+
+        
+
+    </nav>
+
+</header>
+
+<!-- ================= BANNER ================= -->
+
+<section class="hero-banner">
+    <img src="./images/banner-studygo.png.png" alt="StudyGo">
+</section>
+
+<!-- ================= HẠT GIỐNG ================= -->
+
+<section class="seed-section">
+
+    <div class="seed-container">
+
+        <h1>Hạt giống</h1>
+
+        <p class="seed-subtitle">
+            Mỗi bài hoàn thành bổ sung XP cho cây.
+            Cây lớn dần theo tiến độ của toàn bộ khóa học.
+        </p>
+
+        <div class="seed-layout">
+
+            <div class="seed-left">
+
+                <!-- TIẾN ĐỘ XP -->
+                <div class="xp-card">
+
+                    <div class="xp-header">
+                        <strong>Học để tích lũy XP để cây Nảy mầm</strong>
+                        <span class="xp-percent">0%</span>
+                    </div>
+
+                    <div class="xp-bar">
+                        <div class="xp-progress"></div>
+                    </div>
+
+                    <div class="growth-levels">
+
+                        <div class="level active">
+                            <div class="level-icon">01</div>
+                            <strong>Hạt giống</strong>
+                        </div>
+
+                        <div class="level">
+                            <div class="level-icon">02</div>
+                            <strong>Nảy mầm</strong>
+                        </div>
+
+                        <div class="level">
+                            <div class="level-icon">03</div>
+                            <strong>Phát triển thân</strong>
+                        </div>
+
+                        <div class="level">
+                            <div class="level-icon">04</div>
+                            <strong>Phân cành</strong>
+                        </div>
+
+                        <div class="level">
+                            <div class="level-icon">05</div>
+                            <strong>Ra lá</strong>
+                        </div>
+
+                        <div class="level">
+                            <div class="level-icon">06</div>
+                            <strong>Kết trái</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CHUỖI NGÀY HỌC -->
+                <div class="streak-card">
+
+                    <div class="fire-icon">♨</div>
+
+                    <div class="streak-info">
+
+                        <div class="streak-number">
+                            <strong>0</strong>
+                            <b>ngày học liên tiếp</b>
+                        </div>
+
+                        <p>
+                            Học một bài hoặc ôn lại kiến thức để nhóm lửa.
+                            Ngày nào cũng học, chuỗi dài thêm một ngày.
+                        </p>
+
+                    </div>
+
+                    <div class="week-days">
+
+                        <div class="day">
+                            <span>T2</span>
+                            <i class="today"></i>
+                        </div>
+
+                        <div class="day">
+                            <span>T3</span>
+                            <i></i>
+                        </div>
+
+                        <div class="day">
+                            <span>T4</span>
+                            <i></i>
+                        </div>
+
+                        <div class="day">
+                            <span>T5</span>
+                            <i></i>
+                        </div>
+
+                        <div class="day">
+                            <span>T6</span>
+                            <i></i>
+                        </div>
+
+                        <div class="day">
+                            <span>T7</span>
+                            <i></i>
+                        </div>
+
+                        <div class="day">
+                            <span>CN</span>
+                            <i></i>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- HÌNH MINH HỌA -->
+            <div class="seed-visual">
+
+                <div class="sun-glow"></div>
+
+                <svg viewBox="0 0 400 250" class="seed-svg"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <ellipse cx="200" cy="182" rx="155" ry="24"
+                             fill="#e2f4ef"/>
+
+                    <path d="M60 183 Q200 145 340 183"
+                          fill="none" stroke="#a7dcd5"
+                          stroke-width="3"/>
+
+                    <path d="M95 195 Q120 188 145 194"
+                          fill="none" stroke="#a7dcd5"
+                          stroke-width="2"/>
+
+                    <path d="M255 195 Q280 188 305 194"
+                          fill="none" stroke="#a7dcd5"
+                          stroke-width="2"/>
+
+                    <ellipse cx="200" cy="178" rx="42" ry="12"
+                             fill="#e3d9bd"/>
+
+                    <path d="M153 177 Q200 151 247 177 Q200 194 153 177"
+                          fill="#dcd1b5"/>
+
+                    <path d="M180 165 Q184 143 207 133 Q225 126 229 140
+                             Q215 158 180 165"
+                          fill="#986a43"/>
+
+                    <path d="M180 165 Q195 143 229 140"
+                          fill="none" stroke="#67452f"
+                          stroke-width="3"/>
+
+                    <path d="M207 133 Q208 151 222 157"
+                          fill="none" stroke="#67452f"
+                          stroke-width="2"/>
+
+                    <path d="M44 105 Q65 88 88 105"
+                          fill="none" stroke="#b9ebe5"
+                          stroke-width="3" stroke-linecap="round"/>
+
+                    <path d="M312 100 Q334 82 354 100"
+                          fill="none" stroke="#b9ebe5"
+                          stroke-width="3" stroke-linecap="round"/>
+
+                </svg>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= CHỌN NỘI DUNG HỌC ================= -->
+
+<section class="learning-section">
+
+    <h1 class="learning-title">Chọn nội dung học</h1>
+
+    <div class="learning-grid">
+
+        <!-- KHUNG 1: TOÁN - LÝ - TIN -->
+        <a href="lotrinh.html" target="_blank" class="learning-card">
+
+            <div class="learning-image">
+                <img src="./images/anh-so1.png.png" alt="">
+            </div>
+
+            <div class="learning-content">
+
+                <h2>Khám phá tư duy khoa học</h2>
+
+                <p>
+                    Chinh phục những kiến thức Toán học, Vật lí và Tin học lớp 12
+                    thông qua hệ thống bài học, công thức trọng tâm và bài tập vận dụng.
+                    Rèn luyện tư duy logic, khả năng phân tích và giải quyết vấn đề,
+                    từng bước làm chủ những dạng bài quan trọng.
+                </p>
+
+                <span class="card-arrow">➜</span>
+
+            </div>
+
+        </a>
+
+        <!-- KHUNG 2: VĂN - SỬ - ĐỊA -->
+        <a href="lotrinh.html?group=literature" target="_blank" class="learning-card">
+
+            <div class="learning-image">
+                <img src="./images/anh-so2.png.png" alt="">
+            </div>
+
+            <div class="learning-content">
+
+                <h2>Mở rộng tri thức xã hội</h2>
+
+                <p>
+                    Khám phá thế giới văn học, lịch sử và địa lí qua những bài học
+                    được hệ thống hóa khoa học. Tìm hiểu tác phẩm văn học, sự kiện lịch sử,
+                    kiến thức địa lí và các vấn đề thực tiễn, giúp phát triển khả năng tư duy,
+                    phân tích và ghi nhớ.
+                </p>
+
+                <span class="card-arrow">➜</span>
+
+            </div>
+
+        </a>
+
+        <!-- KHUNG 3: ANH - SINH - GDQP -->
+        <a href="lotrinh.html?group=science" target="_blank" class="learning-card">
+
+            <div class="learning-image">
+                <img src="./images/anh-so3.png.png" alt="">
+            </div>
+
+            <div class="learning-content">
+
+                <h2>Phát triển kiến thức toàn diện</h2>
+
+                <p>
+                    Nâng cao năng lực tiếng Anh, khám phá thế giới sinh học và trang bị
+                    kiến thức quốc phòng, an ninh. Kết hợp lý thuyết với ví dụ thực tế và
+                    câu hỏi ôn tập, giúp học sinh củng cố kiến thức và vận dụng hiệu quả
+                    trong học tập.
+                </p>
+
+                <span class="card-arrow">➜</span>
+
+            </div>
+
+        </a>
+
+    </div>
+</section>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+// TỰ ĐỘNG XÁC ĐỊNH TRANG HIỆN TẠI
+document.addEventListener("DOMContentLoaded", function () {
+
+    const navLinks = document.querySelectorAll(
+        ".navbar > .nav-link, .navbar > .dropdown > .nav-link"
+    );
+
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    navLinks.forEach(link => {
+
+        const linkPage = link.getAttribute("href")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        link.classList.remove("active");
+
+        if (linkPage === currentPage) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+</script>
+
+
+<section class="learning-section">
+
+    <h1 class="learning-title">Củng cố kiến thức</h1>
+
+    <div class="learning-slider">
+
+        <button class="slider-btn prev" id="prevBtn">❮</button>
+
+        <div class="learning-viewport" id="learningViewport">
+
+            <div class="learning-track" id="learningTrack">
+
+                <!-- KHUNG 1 -->
+                <a href="toanhoc.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/toan.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Toán học</h1>
+                        <h2>Khám phá tư duy khoa học</h2>
+                        <p>Chinh phục thế giới Toán học lớp 12 thông qua những công thức, định lý và dạng bài trọng tâm. Rèn luyện tư duy logic, khả năng phân tích và kỹ năng giải quyết vấn đề.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 2 -->
+                <a href="vatli.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/vatli.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Vật lí</h1>
+                        <h2>Giải mã những quy luật vật lí</h2>
+                        <p>Khám phá các hiện tượng và quy luật của tự nhiên thông qua kiến thức Vật lí lớp 12. Kết hợp công thức, lý thuyết và bài tập thực tiễn để hiểu sâu và vận dụng hiệu quả.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 3 -->
+                <a href="tinhoc.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/tinhoc.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Tin học</h1>
+                        <h2>Làm chủ thế giới công nghệ số</h2>
+                        <p>Tiếp cận kiến thức Tin học, lập trình, trí tuệ nhân tạo và mạng máy tính. Phát triển tư duy thuật toán, khả năng sáng tạo và kỹ năng ứng dụng công nghệ.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 4 -->
+                <a href="nguvan.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/nguvan.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Ngữ Văn</h1>
+                        <h2>Cảm nhận vẻ đẹp của ngôn từ</h2>
+                        <p>Khám phá những tác phẩm văn học đặc sắc và giá trị sâu sắc của ngôn từ. Rèn luyện khả năng đọc hiểu, cảm thụ văn học và kỹ năng viết nghị luận.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 5 -->
+                <a href="lichsu.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/lichsu.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Lịch sử</h1>
+                        <h2>Ngược dòng thời gian khám phá lịch sử</h2>
+                        <p>Tìm hiểu những sự kiện, nhân vật và dấu mốc lịch sử quan trọng của dân tộc và thế giới. Bồi dưỡng tư duy lịch sử, khả năng phân tích và nhìn nhận các vấn đề quá khứ.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 6 -->
+                <a href="diali.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/diali.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Địa lí</h1>
+                        <h2>Khám phá thế giới qua lăng kính địa lí</h2>
+                        <p>Tìm hiểu đặc điểm tự nhiên, dân cư, kinh tế và các vùng lãnh thổ. Vận dụng bản đồ, biểu đồ và số liệu để giải thích những vấn đề địa lí trong thực tiễn.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 7 -->
+                <a href="tienganh.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/tienganh.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Tiếng Anh</h1>
+                        <h2>Chinh phục hành trình ngoại ngữ</h2>
+                        <p>Phát triển vốn từ vựng, ngữ pháp và các kỹ năng nghe, nói, đọc, viết. Từng bước nâng cao khả năng giao tiếp và tự tin sử dụng tiếng Anh trong học tập, cuộc sống.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 8 -->
+                <a href="sinhhoc.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/sinhhoc.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Sinh học</h1>
+                        <h2>Khám phá những bí ẩn của sự sống</h2>
+                        <p>Tìm hiểu thế giới sinh vật, di truyền học, tiến hóa và các quy luật sinh học. Kết nối kiến thức khoa học với thực tiễn, phát triển khả năng quan sát và tư duy khám phá.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+                <!-- KHUNG 9 -->
+                <a href="gdqp.html" target="_blank" class="learning-card">
+                    <div class="learning-image">
+                        <img src="./images/gdqp.png" alt="">
+                    </div>
+                    <div class="learning-content">
+                        <h1>Giáo dục quốc phòng và an ninh</h1>
+                        <h2>Bản lĩnh tri thức – Vững vàng trách nhiệm</h2>
+                        <p>Trang bị kiến thức về quốc phòng, an ninh, truyền thống dân tộc và trách nhiệm công dân. Nâng cao ý thức kỷ luật, tinh thần tự giác và trách nhiệm xây dựng, bảo vệ Tổ quốc.</p>
+                        <span class="card-arrow">➜</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <button class="slider-btn next" id="nextBtn">❯</button>
+
+    </div>
+
+    <div class="slider-dots" id="sliderDots"></div>
+
+</section>
+
+
+<style>
+
+/* =========================
+   LEARNING SECTION
+========================= */
+
+.learning-section {
+    padding: 60px 5%;
+    overflow: hidden;
+}
+
+.learning-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #004c50;
+}
+
+/* =========================
+   SLIDER
+========================= */
+
+.learning-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.learning-viewport {
+    width: 100%;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.learning-viewport:active {
+    cursor: grabbing;
+}
+
+.learning-track {
+    display: flex;
+    gap: 25px;
+    transition: transform 0.65s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.learning-card {
+    flex: 0 0 calc((100% - 50px) / 3);
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.learning-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0,76,80,0.15);
+}
+
+/* IMAGE */
+
+.learning-image {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+.learning-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.learning-card:hover img {
+    transform: scale(1.06);
+}
+
+/* CONTENT */
+
+.learning-content {
+    padding: 23px;
+    min-height: 230px;
+}
+
+.learning-content h2 {
+    font-size: 20px;
+    color: #004c50;
+    margin-bottom: 13px;
+}
+
+.learning-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #666;
+}
+
+.card-arrow {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 24px;
+    color: #ed789c;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.slider-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #004c50;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 2;
+    transition: 0.3s;
+}
+
+.slider-btn:hover:not(:disabled) {
+    background: #ed789c;
+    transform: scale(1.1);
+}
+
+.slider-btn:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================
+   DOTS
+========================= */
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.slider-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 20px;
+    background: #ccc;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.slider-dot.active {
+    width: 25px;
+    background: #004c50;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+    .learning-card {
+        flex: 0 0 calc((100% - 25px) / 2);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .learning-section {
+        padding: 40px 4%;
+    }
+
+    .learning-card {
+        flex: 0 0 100%;
+    }
+
+    .learning-image {
+        height: 180px;
+    }
+
+    .slider-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+    }
+
+    .learning-title {
+        font-size: 26px;
+    }
+}
+
+</style>
+
+
+<script>
+
+/* =========================
+   KHỞI TẠO SLIDER
+========================= */
+
+(function () {
+
+    const viewport = document.getElementById("learningViewport");
+    const track = document.getElementById("learningTrack");
+    const dotsContainer = document.getElementById("sliderDots");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    if (!viewport || !track) return;
+
+    const cards = Array.from(track.querySelectorAll(".learning-card"));
+
+    let currentSlide = 0;
+    let cardsPerView = 3;
+
+    function getCardsPerView() {
+        if (window.innerWidth <= 600) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+    }
+
+    function getMaxSlide() {
+        return Math.max(0, cards.length - cardsPerView);
+    }
+
+    function updateSlider() {
+
+        cardsPerView = getCardsPerView();
+
+        currentSlide = Math.min(currentSlide, getMaxSlide());
+        currentSlide = Math.max(0, currentSlide);
+
+        if (cards.length > 0) {
+
+            const cardWidth = cards[0].getBoundingClientRect().width;
+            const gap = parseFloat(getComputedStyle(track).gap) || 0;
+
+            track.style.transform =
+                `translateX(-${currentSlide * (cardWidth + gap)}px)`;
+
+        }
+
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === getMaxSlide();
+
+        prevBtn.style.opacity = prevBtn.disabled ? "0.4" : "1";
+        nextBtn.style.opacity = nextBtn.disabled ? "0.4" : "1";
+
+        createDots();
+    }
+
+    function createDots() {
+
+        dotsContainer.innerHTML = "";
+
+        for (let i = 0; i <= getMaxSlide(); i++) {
+
+            const dot = document.createElement("span");
+
+            dot.className = "slider-dot";
+
+            if (i === currentSlide) {
+                dot.classList.add("active");
+            }
+
+            dot.addEventListener("click", function () {
+                currentSlide = i;
+                updateSlider();
+            });
+
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function moveSlide(direction) {
+
+        currentSlide += direction;
+
+        currentSlide = Math.max(
+            0,
+            Math.min(currentSlide, getMaxSlide())
+        );
+
+        updateSlider();
+    }
+
+    /* NÚT ĐIỀU HƯỚNG */
+
+    prevBtn.addEventListener("click", function () {
+        moveSlide(-1);
+    });
+
+    nextBtn.addEventListener("click", function () {
+        moveSlide(1);
+    });
+
+    /* LĂN CHUỘT ĐỂ TRƯỢT NGANG */
+
+    viewport.addEventListener("wheel", function (event) {
+
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+
+            event.preventDefault();
+
+            if (event.deltaY > 0) {
+                moveSlide(1);
+            } else {
+                moveSlide(-1);
+            }
+
+        }
+
+    }, { passive: false });
+
+    /* KÉO BẰNG CHUỘT */
+
+    let startX = 0;
+    let isDragging = false;
+
+    viewport.addEventListener("mousedown", function (event) {
+
+        isDragging = true;
+        startX = event.clientX;
+
+    });
+
+    window.addEventListener("mouseup", function (event) {
+
+        if (!isDragging) return;
+
+        const distance = event.clientX - startX;
+
+        if (Math.abs(distance) > 50) {
+            moveSlide(distance < 0 ? 1 : -1);
+        }
+
+        isDragging = false;
+
+    });
+
+    /* VUỐT TRÊN ĐIỆN THOẠI */
+
+    let touchStartX = 0;
+
+    viewport.addEventListener("touchstart", function (event) {
+
+        touchStartX = event.touches[0].clientX;
+
+    }, { passive: true });
+
+    viewport.addEventListener("touchend", function (event) {
+
+        const distance =
+            event.changedTouches[0].clientX - touchStartX;
+
+        if (Math.abs(distance) > 50) {
+            moveSlide(distance < 0 ? 1 : -1);
+        }
+
+    });
+
+    /* THAY ĐỔI KÍCH THƯỚC MÀN HÌNH */
+
+    window.addEventListener("resize", updateSlider);
+
+    /* KHỞI CHẠY */
+
+    updateSlider();
+
+})();
+
+</script>
+
+<section class="hero-banner">
+    <img src="./images/Banner-end.png" alt="StudyGo">
+</section>
+
+
+<!-- BONG BÓNG THÀNH VIÊN -->
+<a href="thanhvien.html" class="member-bubble" title="Thành viên StudyGo">
+
+    <span class="member-icon">👥</span>
+
+    <span class="member-tooltip">
+        Thành viên StudyGo
+    </span>
+
+</a>
+
+<style>
+
+/* BONG BÓNG NỔI */
+.member-bubble {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #004c50;
+    border-radius: 50%;
+
+    text-decoration: none;
+    color: white;
+
+    box-shadow: 0 5px 20px rgba(0,76,80,0.3);
+
+    z-index: 9999;
+
+    transition: all 0.3s ease;
+
+    animation: memberFloat 3s ease-in-out infinite;
+}
+
+/* ICON */
+.member-icon {
+    font-size: 27px;
+}
+
+/* HIỆU ỨNG HOVER */
+.member-bubble:hover {
+    background: #ed789c;
+    transform: scale(1.12);
+    box-shadow: 0 8px 25px rgba(237,120,156,0.4);
+}
+
+/* CHỮ HIỆN KHI RÊ CHUỘT */
+.member-tooltip {
+    position: absolute;
+    right: 72px;
+
+    white-space: nowrap;
+
+    background: #004c50;
+    color: white;
+
+    padding: 10px 16px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(10px);
+    transition: 0.3s;
+}
+
+.member-bubble:hover .member-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* HIỆU ỨNG BAY NHẸ */
+@keyframes memberFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 600px) {
+    .member-bubble {
+        width: 52px;
+        height: 52px;
+        right: 16px;
+        bottom: 18px;
+    }
+
+    .member-icon {
+        font-size: 23px;
+    }
+}
+
+</style>
+
+<title>StudyGo</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f5ef;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    border-bottom: 1px solid #ddd;
+    background: #fff;
+    position: relative;
+    z-index: 1000;
+}
+
+/* LOGO */
+
+.logo-link {
+    text-decoration: none;
+}
+
+.logo {
+    cursor: pointer;
+}
+
+.logo-name {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: #004c50;
+}
+
+.logo-name span {
+    color: #ed789c;
+}
+
+.logo-subtitle {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #657681;
+    margin-top: 2px;
+}
+
+/* ================= NAVIGATION ================= */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    height: 100%;
+}
+
+.nav-link {
+    position: relative;
+    text-decoration: none;
+    color: #657681;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 15px 8px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #004c50;
+}
+
+/* GẠCH XANH */
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #19cbb5;
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* ================= DROPDOWN ÔN TẬP ================= */
+
+.dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* KHUNG MENU */
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 0;
+
+    width: 185px;
+    background: #ffffff;
+
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+    padding: 10px 0;
+
+    display: flex;
+    flex-direction: column;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+
+    z-index: 9999;
+}
+
+/* CÁC MỤC NHỎ */
+
+.dropdown-menu a {
+    display: block;
+    text-decoration: none;
+    color: #555;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    padding: 12px 20px;
+
+    transition: all 0.2s ease;
+}
+
+/* HIỆU ỨNG RÊ CHUỘT */
+
+.dropdown-menu a:hover {
+    background: #f0f8f6;
+    color: #004c50;
+}
+
+/* HIỆN MENU */
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* ================= BANNER ================= */
+
+.hero-banner {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+.hero-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* ================= HẠT GIỐNG ================= */
+
+.seed-section {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    color: #073f3e;
+}
+
+.seed-container {
+    width: 100%;
+    background: #fffdfa;
+    border: 1px solid #dce8e4;
+    border-radius: 46px;
+    padding: 48px 52px 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.seed-container h1 {
+    font-size: clamp(36px, 4vw, 66px);
+    font-weight: 800;
+    margin: 0 0 12px;
+    letter-spacing: -3px;
+}
+
+.seed-subtitle {
+    color: #667d83;
+    font-size: 18px;
+    margin: 0 0 32px;
+    line-height: 1.6;
+}
+
+.seed-layout {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    gap: 20px;
+    align-items: center;
+}
+
+.seed-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.xp-card,
+.streak-card {
+    background: #e5f4f0;
+    border: 1px solid #cfe6df;
+    border-radius: 25px;
+    padding: 29px 30px;
+    box-sizing: border-box;
+}
+
+/* TIẾN ĐỘ XP */
+
+.xp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.xp-percent {
+    background: #fffdfa;
+    padding: 13px 17px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+.xp-bar {
+    height: 11px;
+    background: #b8d9d3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.xp-progress {
+    height: 100%;
+    width: 0%;
+    background: #00a99d;
+    border-radius: 20px;
+}
+
+.growth-levels {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    text-align: center;
+    gap: 5px;
+}
+
+.level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #627b80;
+    font-size: 12px;
+}
+
+.level-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 17px;
+    background: transparent;
+}
+
+.level.active .level-icon {
+    background: #073f3e;
+    color: white;
+    border: 6px solid #a9e1d7;
+}
+
+.level.active {
+    color: #073f3e;
+}
+
+/* CHUỖI NGÀY HỌC */
+
+.streak-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 145px;
+}
+
+.fire-icon {
+    font-size: 48px;
+    color: #bdbdb1;
+}
+
+.streak-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.streak-number {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.streak-number strong {
+    font-size: 52px;
+    line-height: 1;
+}
+
+.streak-number b {
+    font-size: 17px;
+}
+
+.streak-info p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+.week-days {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #607b80;
+}
+
+.day i {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #dceeea;
+    display: block;
+}
+
+.day i.today {
+    background: transparent;
+    border: 2px dashed #ff9b23;
+    box-sizing: border-box;
+}
+
+/* HÌNH MINH HỌA */
+
+.seed-visual {
+    position: relative;
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.seed-svg {
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    z-index: 1;
+}
+
+.sun-glow {
+    position: absolute;
+    top: 10%;
+    right: 25%;
+    width: 100px;
+    height: 100px;
+    background: #fff3d3;
+    filter: blur(35px);
+    border-radius: 50%;
+}
+
+/* ================= CHỌN NỘI DUNG HỌC ================= */
+
+.learning-section {
+    width: 100%;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.learning-title {
+    font-size: clamp(32px, 4vw, 54px);
+    color: #064b49;
+    font-weight: 800;
+    margin: 0 0 22px;
+    letter-spacing: -2px;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* KHUNG THẺ */
+
+.learning-card {
+    display: block;
+    text-decoration: none;
+    color: #073f3e;
+    background: #fffdfa;
+    border: 1px solid #d9e5e1;
+    border-radius: 27px;
+    padding: 10px;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* HIỆU ỨNG RÊ CHUỘT */
+
+.learning-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 16px 35px rgba(0, 75, 70, 0.13);
+    border-color: #80c9bd;
+}
+
+/* HIỆU ỨNG KHI NHẤN */
+
+.learning-card:active {
+    transform: translateY(-3px) scale(0.99);
+}
+
+/* HÌNH ẢNH */
+
+.learning-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 19px;
+    background: #edf4ef;
+}
+
+.learning-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.learning-card:hover .learning-image img {
+    transform: scale(1.035);
+}
+
+/* NỘI DUNG */
+
+.learning-content {
+    padding: 16px 10px 35px;
+    position: relative;
+}
+
+.learning-content h2 {
+    font-size: clamp(17px, 1.8vw, 27px);
+    font-weight: 800;
+    margin: 0 0 12px;
+    letter-spacing: -1px;
+}
+
+.learning-content p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #60747a;
+    margin: 0;
+}
+
+/* MŨI TÊN */
+
+.card-arrow {
+    position: absolute;
+    right: 10px;
+    bottom: 0;
+    font-size: 22px;
+    color: #00b9a9;
+    transition: transform 0.3s ease;
+}
+
+.learning-card:hover .card-arrow {
+    transform: translateX(6px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .seed-container {
+        padding: 30px 22px;
+        border-radius: 28px;
+    }
+
+    .seed-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .seed-visual {
+        min-height: 220px;
+    }
+
+    .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+
+    .header {
+        height: auto;
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .navbar {
+        gap: 12px;
+        max-width: 100%;
+        overflow-x: auto;
+        height: auto;
+    }
+
+    .nav-link {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .dropdown {
+        height: auto;
+    }
+
+    .dropdown-menu {
+        top: 100%;
+        width: 160px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .seed-container {
+        padding: 25px 14px;
+    }
+
+    .seed-subtitle {
+        font-size: 14px;
+    }
+
+    .xp-card,
+    .streak-card {
+        padding: 20px 12px;
+        border-radius: 18px;
+    }
+
+    .growth-levels {
+        gap: 2px;
+    }
+
+    .level {
+        font-size: 9px;
+    }
+
+    .level-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 12px;
+    }
+
+    .level.active .level-icon {
+        border-width: 4px;
+    }
+
+    .streak-card {
+        flex-wrap: wrap;
+    }
+
+    .streak-number strong {
+        font-size: 40px;
+    }
+
+    .streak-number b {
+        font-size: 14px;
+    }
+
+    .week-days {
+        width: 100%;
+        justify-content: space-between;
+        gap: 3px;
+    }
+
+    .day i {
+        width: 30px;
+        height: 30px;
+    }
+
+    .learning-section {
+        padding: 20px 10px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .learning-title {
+        font-size: 34px;
+    }
+
+    .learning-content h2 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+
+<title>StudyGo AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* NÚT CHAT */
+.chat-button {
+    position: fixed;
+    right: 25px;
+    bottom: 90px;
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#004c50,#7662d9);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #0003;
+    z-index: 99999;
+}
+
+/* KHUNG CHAT */
+.chat-box {
+    position: fixed;
+    right: 25px;
+    bottom: 105px;
+    width: 370px;
+    height: 530px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 35px #0003;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 99998;
+}
+
+.chat-box.active {
+    display: flex;
+}
+
+.chat-header {
+    padding: 18px;
+    color: white;
+    background: linear-gradient(135deg,#004c50,#7662d9);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h3 {
+    font-size: 18px;
+}
+
+.chat-header p {
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: .85;
+}
+
+.close-chat {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.chat-tools {
+    display: flex;
+    justify-content: flex-end;
+    padding: 7px 12px;
+    background: #f7f8fc;
+}
+
+.chat-tools button {
+    border: none;
+    background: none;
+    color: #777;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f7f8fc;
+}
+
+.message {
+    max-width: 88%;
+    padding: 11px 13px;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: white;
+    color: #333;
+    border: 1px solid #eee;
+    border-bottom-left-radius: 3px;
+}
+
+.user {
+    background: #004c50;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 3px;
+}
+
+.suggestions {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    overflow-x: auto;
+    background: white;
+}
+
+.suggestions button {
+    white-space: nowrap;
+    border: 1px solid #d8dfdf;
+    border-radius: 20px;
+    padding: 7px 10px;
+    background: white;
+    color: #004c50;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 12px;
+    border-top: 1px solid #eee;
+    gap: 8px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 12px;
+    outline: none;
+}
+
+.chat-input button {
+    width: 43px;
+    border: none;
+    border-radius: 50%;
+    background: #004c50;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+@media(max-width:450px) {
+    .chat-box {
+        width: calc(100% - 24px);
+        right: 12px;
+        bottom: 90px;
+        height: 70vh;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NÚT CHAT -->
+<button class="chat-button" onclick="toggleChat()">✦</button>
+
+<!-- KHUNG CHAT -->
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+        <div>
+            <h3>✦ StudyGo AI</h3>
+            <p>Trợ lý học tập 9 môn lớp 12</p>
+        </div>
+        <button class="close-chat" onclick="toggleChat()">×</button>
+    </div>
+
+    <div class="chat-tools">
+        <button onclick="clearChat()">🗑 Xóa hội thoại</button>
+    </div>
+
+    <div class="chat-messages" id="messages">
+        <div class="message bot">
+Xin chào! 👋 Mình là StudyGo AI.
+
+Mình có thể hỗ trợ bạn học tập 9 môn:
+
+📐 Toán học
+📖 Ngữ văn
+🇬🇧 Tiếng Anh
+⚡ Vật lý
+🧪 Hóa học
+🧬 Sinh học
+🏛️ Lịch sử
+🌏 Địa lý
+💻 Tin học
+
+Bạn muốn hỏi kiến thức môn nào hôm nay?
+        </div>
+    </div>
+
+    <div class="suggestions">
+        <button onclick="quickAsk('Toán 12: Đạo hàm là gì?')">📐 Toán</button>
+        <button onclick="quickAsk('Văn học: Nghị luận văn học')">📖 Văn</button>
+        <button onclick="quickAsk('Tiếng Anh: Các thì cơ bản')">🇬🇧 Anh</button>
+        <button onclick="quickAsk('Vật lý: Định luật Newton')">⚡ Lý</button>
+        <button onclick="quickAsk('Hóa học: Este là gì?')">🧪 Hóa</button>
+        <button onclick="quickAsk('Sinh học: DNA là gì?')">🧬 Sinh</button>
+        <button onclick="quickAsk('Lịch sử: Cách mạng tháng Tám')">🏛️ Sử</button>
+        <button onclick="quickAsk('Địa lý: Các vùng kinh tế Việt Nam')">🌏 Địa</button>
+        <button onclick="quickAsk('Tin học: HTML là gì?')">💻 Tin</button>
+    </div>
+
+    <div class="chat-input">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Nhập câu hỏi của bạn..."
+            onkeydown="if(event.key==='Enter') sendMessage()"
+        >
+        <button onclick="sendMessage()">➤</button>
+    </div>
+
+</div>
+
+<script>
+const chatBox = document.getElementById("chatBox");
+const messages = document.getElementById("messages");
+const input = document.getElementById("userInput");
+
+function toggleChat() {
+    chatBox.classList.toggle("active");
+}
+
+function addMessage(content,type) {
+    const div = document.createElement("div");
+    div.className = "message " + type;
+    div.textContent = content;
+
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function clearChat() {
+    messages.innerHTML = "";
+    addMessage(
+        "Xin chào! 👋 Mình là StudyGo AI. Bạn muốn học môn nào hôm nay?",
+        "bot"
+    );
+}
+
+function quickAsk(question) {
+    input.value = question;
+    sendMessage();
+}
+
+/* NGÂN HÀNG KIẾN THỨC 9 MÔN */
+
+const knowledge = [
+
+/* ================= TOÁN ================= */
+
+{
+keys:["đạo hàm"],
+answer:`📐 TOÁN HỌC - ĐẠO HÀM
+
+Đạo hàm biểu thị tốc độ thay đổi của hàm số.
+
+Công thức cơ bản:
+
+• (xⁿ)' = n.xⁿ⁻¹
+• (sin x)' = cos x
+• (cos x)' = -sin x
+• (eˣ)' = eˣ
+• (ln x)' = 1/x
+
+Ứng dụng:
+1. Xét tính đơn điệu.
+2. Tìm cực trị.
+3. Tìm GTLN, GTNN.
+4. Khảo sát và vẽ đồ thị.
+
+Bạn có thể gửi bài tập để mình hỗ trợ nhé!`
+},
+
+{
+keys:["nguyên hàm"],
+answer:`📐 TOÁN HỌC - NGUYÊN HÀM
+
+Nguyên hàm của f(x) là hàm F(x) sao cho F'(x)=f(x).
+
+Công thức:
+
+• ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ -1)
+• ∫1/x dx = ln|x| + C
+• ∫eˣdx = eˣ + C
+• ∫cos x dx = sin x + C
+• ∫sin x dx = -cos x + C
+
+C là hằng số tùy ý.`
+},
+
+{
+keys:["tích phân"],
+answer:`📐 TOÁN HỌC - TÍCH PHÂN
+
+Tích phân xác định:
+
+∫[a;b] f(x)dx = F(b)-F(a)
+
+Trong đó F'(x)=f(x).
+
+Ứng dụng:
+• Tính diện tích hình phẳng.
+• Tính thể tích khối tròn xoay.
+• Giải các bài toán thực tế.
+
+Lưu ý: Cần tìm nguyên hàm trước khi tính tích phân.`
+},
+
+{
+keys:["vectơ","vector"],
+answer:`📐 TOÁN HỌC - VECTƠ
+
+Vectơ là đoạn thẳng có hướng.
+
+Trong không gian Oxyz:
+
+Cho A(xA;yA;zA), B(xB;yB;zB).
+
+AB = (xB-xA; yB-yA; zB-zA)
+
+Độ dài vectơ:
+
+|AB| = √[(xB-xA)²+(yB-yA)²+(zB-zA)²]
+
+Tích vô hướng:
+
+a.b = a₁b₁+a₂b₂+a₃b₃`
+},
+
+{
+keys:["xác suất"],
+answer:`📐 TOÁN HỌC - XÁC SUẤT
+
+Xác suất của biến cố A:
+
+P(A) = n(A)/n(Ω)
+
+Trong đó:
+• n(A): Số kết quả thuận lợi.
+• n(Ω): Số kết quả có thể.
+
+Các tính chất:
+• 0 ≤ P(A) ≤ 1
+• P(Ω)=1
+• P(∅)=0`
+},
+
+/* ================= VĂN ================= */
+
+{
+keys:["nghị luận văn học","nghị luận"],
+answer:`📖 NGỮ VĂN - NGHỊ LUẬN VĂN HỌC
+
+Cấu trúc bài viết:
+
+1. Mở bài:
+Giới thiệu tác giả, tác phẩm và vấn đề nghị luận.
+
+2. Thân bài:
+• Khái quát tác phẩm.
+• Phân tích nội dung.
+• Phân tích nghệ thuật.
+• Đưa dẫn chứng và nhận xét.
+
+3. Kết bài:
+Khẳng định giá trị nội dung, nghệ thuật của tác phẩm.
+
+Mẹo: Không chỉ kể lại tác phẩm mà cần phân tích ý nghĩa của dẫn chứng.`
+},
+
+{
+keys:["nghị luận xã hội"],
+answer:`📖 NGỮ VĂN - NGHỊ LUẬN XÃ HỘI
+
+Cấu trúc cơ bản:
+
+1. Giới thiệu vấn đề.
+2. Giải thích vấn đề.
+3. Phân tích, bàn luận.
+4. Đưa dẫn chứng thực tế.
+5. Phản biện ý kiến trái chiều.
+6. Rút ra bài học nhận thức và hành động.
+7. Kết luận.
+
+Hãy chú ý lập luận rõ ràng, dẫn chứng tiêu biểu và tránh lan man.`
+},
+
+{
+keys:["biện pháp tu từ"],
+answer:`📖 NGỮ VĂN - BIỆN PHÁP TU TỪ
+
+Một số biện pháp phổ biến:
+
+• So sánh: Đối chiếu hai sự vật.
+• Nhân hóa: Gọi hoặc tả vật như con người.
+• Ẩn dụ: Gọi tên sự vật bằng tên sự vật khác có nét tương đồng.
+• Hoán dụ: Gọi tên dựa trên quan hệ gần gũi.
+• Điệp ngữ: Lặp lại từ ngữ.
+• Nói quá: Phóng đại đặc điểm.
+
+Khi phân tích cần nêu tác dụng về nội dung và nghệ thuật.`
+},
+
+/* ================= ANH ================= */
+
+{
+keys:["thì hiện tại đơn","hiện tại đơn"],
+answer:`🇬🇧 TIẾNG ANH - PRESENT SIMPLE
+
+Công thức:
+
+Khẳng định:
+S + V(s/es)
+
+Phủ định:
+S + do/does + not + V
+
+Nghi vấn:
+Do/Does + S + V?
+
+Dấu hiệu:
+• Always
+• Usually
+• Often
+• Sometimes
+• Every day
+
+Ví dụ:
+She goes to school every day.`
+},
+
+{
+keys:["thì quá khứ đơn","quá khứ đơn"],
+answer:`🇬🇧 TIẾNG ANH - PAST SIMPLE
+
+Khẳng định:
+S + V2/ed
+
+Phủ định:
+S + did not + V
+
+Nghi vấn:
+Did + S + V?
+
+Dấu hiệu:
+• Yesterday
+• Last night
+• Last week
+• Ago
+
+Ví dụ:
+I watched TV yesterday.`
+},
+
+{
+keys:["từ vựng","vocabulary"],
+answer:`🇬🇧 TIẾNG ANH - TỪ VỰNG
+
+Một số từ thông dụng:
+
+• Education: Giáo dục
+• Environment: Môi trường
+• Technology: Công nghệ
+• Development: Sự phát triển
+• Society: Xã hội
+• Responsibility: Trách nhiệm
+• Opportunity: Cơ hội
+• Knowledge: Kiến thức
+
+Mẹo: Học từ theo chủ đề và đặt câu với từ mới.`
+},
+
+/* ================= LÝ ================= */
+
+{
+keys:["newton","định luật"],
+answer:`⚡ VẬT LÝ - ĐỊNH LUẬT NEWTON
+
+Định luật I:
+Vật giữ nguyên trạng thái đứng yên hoặc chuyển động thẳng đều nếu hợp lực bằng 0.
+
+Định luật II:
+
+F = m.a
+
+Trong đó:
+• F: Hợp lực (N).
+• m: Khối lượng (kg).
+• a: Gia tốc (m/s²).
+
+Định luật III:
+Lực tương tác giữa hai vật có cùng độ lớn, cùng phương và ngược chiều.`
+},
+
+{
+keys:["khí lý tưởng","phương trình trạng thái"],
+answer:`⚡ VẬT LÝ - KHÍ LÝ TƯỞNG
+
+Phương trình trạng thái:
+
+pV = nRT
+
+Trong đó:
+• p: Áp suất.
+• V: Thể tích.
+• n: Số mol.
+• R: Hằng số khí.
+• T: Nhiệt độ tuyệt đối (K).
+
+Cần đổi nhiệt độ sang Kelvin khi áp dụng công thức.`
+},
+
+{
+keys:["nhiệt lượng","nhiệt dung"],
+answer:`⚡ VẬT LÝ - NHIỆT LƯỢNG
+
+Công thức:
+
+Q = mcΔt
+
+Trong đó:
+• Q: Nhiệt lượng (J).
+• m: Khối lượng (kg).
+• c: Nhiệt dung riêng.
+• Δt: Độ biến thiên nhiệt độ.
+
+Khi vật nóng lên thì nhiệt độ tăng, khi vật nguội đi thì nhiệt độ giảm.`
+},
+
+/* ================= HÓA ================= */
+
+{
+keys:["este"],
+answer:`🧪 HÓA HỌC - ESTE
+
+Este là hợp chất hữu cơ có nhóm chức -COO-.
+
+Công thức tổng quát của este đơn chức, no, mạch hở:
+
+CnH2nO2 (n ≥ 2)
+
+Phản ứng thủy phân trong môi trường kiềm:
+
+RCOOR' + NaOH → RCOONa + R'OH
+
+Este thường có mùi thơm và được ứng dụng trong công nghiệp hương liệu.`
+},
+
+{
+keys:["amin"],
+answer:`🧪 HÓA HỌC - AMIN
+
+Amin là dẫn xuất của ammonia (NH₃), trong đó một hay nhiều nguyên tử H được thay thế bằng gốc hydrocarbon.
+
+Ví dụ:
+• CH₃NH₂: Methylamine.
+• C₆H₅NH₂: Aniline.
+
+Amin có tính base do nguyên tử nitrogen có cặp electron tự do.`
+},
+
+{
+keys:["polymer","polime"],
+answer:`🧪 HÓA HỌC - POLYMER
+
+Polymer là hợp chất có phân tử khối rất lớn, được tạo thành từ nhiều đơn vị nhỏ lặp lại.
+
+Ví dụ:
+• Polyethylene (PE).
+• Polypropylene (PP).
+• Polyvinyl chloride (PVC).
+• Nylon-6,6.
+
+Ứng dụng: Nhựa, sợi tổng hợp, vật liệu và đồ gia dụng.`
+},
+
+/* ================= SINH ================= */
+
+{
+keys:["dna"],
+answer:`🧬 SINH HỌC - DNA
+
+DNA là phân tử mang thông tin di truyền.
+
+Cấu tạo:
+• Đường deoxyribose.
+• Nhóm phosphate.
+• Base nitơ.
+
+Nguyên tắc bổ sung:
+• A liên kết với T.
+• G liên kết với C.
+
+DNA có cấu trúc xoắn kép và có khả năng tự nhân đôi.`
+},
+
+{
+keys:["rna"],
+answer:`🧬 SINH HỌC - RNA
+
+RNA là acid ribonucleic.
+
+RNA thường có cấu trúc một mạch.
+
+Các loại RNA:
+• mRNA: Mang thông tin mã hóa.
+• tRNA: Vận chuyển amino acid.
+• rRNA: Tham gia cấu tạo ribosome.
+
+RNA đóng vai trò quan trọng trong quá trình tổng hợp protein.`
+},
+
+{
+keys:["đột biến gene","đột biến gen"],
+answer:`🧬 SINH HỌC - ĐỘT BIẾN GENE
+
+Đột biến gene là sự biến đổi trong cấu trúc của gene.
+
+Một số dạng:
+• Thay thế một cặp nucleotide.
+• Thêm một cặp nucleotide.
+• Mất một cặp nucleotide.
+
+Đột biến có thể có lợi, có hại hoặc trung tính tùy trường hợp và môi trường.`
+},
+
+{
+keys:["tiến hóa"],
+answer:`🧬 SINH HỌC - TIẾN HÓA
+
+Tiến hóa là quá trình biến đổi các đặc điểm di truyền của quần thể qua các thế hệ.
+
+Một số nhân tố tiến hóa:
+• Đột biến.
+• Di - nhập gene.
+• Chọn lọc tự nhiên.
+• Các yếu tố ngẫu nhiên.
+• Giao phối không ngẫu nhiên.
+
+Chọn lọc tự nhiên đóng vai trò quan trọng trong quá trình tiến hóa.`
+},
+
+/* ================= SỬ ================= */
+
+{
+keys:["cách mạng tháng tám","tháng tám"],
+answer:`🏛️ LỊCH SỬ - CÁCH MẠNG THÁNG TÁM 1945
+
+Cách mạng tháng Tám là sự kiện lịch sử quan trọng của Việt Nam.
+
+Ý nghĩa:
+• Đập tan ách thống trị của thực dân và phát xít.
+• Lật đổ chế độ phong kiến.
+• Thành lập nước Việt Nam Dân chủ Cộng hòa.
+• Mở ra kỷ nguyên độc lập, tự do cho dân tộc.
+
+Ngày 2/9/1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.`
+},
+
+{
+keys:["điện biên phủ"],
+answer:`🏛️ LỊCH SỬ - CHIẾN THẮNG ĐIỆN BIÊN PHỦ
+
+Chiến thắng Điện Biên Phủ năm 1954 là thắng lợi quan trọng trong cuộc kháng chiến chống thực dân Pháp.
+
+Ý nghĩa:
+• Kết thúc thắng lợi cuộc kháng chiến chống Pháp.
+• Giáng đòn quyết định vào chủ nghĩa thực dân cũ.
+• Góp phần dẫn đến việc ký Hiệp định Genève năm 1954.`
+},
+
+{
+keys:["đổi mới","đổi mới 1986"],
+answer:`🏛️ LỊCH SỬ - CÔNG CUỘC ĐỔI MỚI
+
+Đại hội VI của Đảng (1986) đề ra đường lối đổi mới.
+
+Mục tiêu:
+• Phát triển kinh tế.
+• Cải thiện đời sống nhân dân.
+• Mở rộng quan hệ đối ngoại.
+• Xây dựng đất nước.
+
+Đổi mới đã tạo ra nhiều chuyển biến quan trọng trong kinh tế và xã hội Việt Nam.`
+},
+
+/* ================= ĐỊA ================= */
+
+{
+keys:["vùng kinh tế","vùng kinh tế việt nam"],
+answer:`🌏 ĐỊA LÝ - CÁC VÙNG KINH TẾ VIỆT NAM
+
+Việt Nam có 6 vùng kinh tế - xã hội:
+
+1. Trung du và miền núi phía Bắc.
+2. Đồng bằng sông Hồng.
+3. Bắc Trung Bộ.
+4. Duyên hải Nam Trung Bộ và Tây Nguyên.
+5. Đông Nam Bộ.
+6. Đồng bằng sông Cửu Long.
+
+Mỗi vùng có đặc điểm riêng về tự nhiên, dân cư và thế mạnh kinh tế.`
+},
+
+{
+keys:["khí hậu"],
+answer:`🌏 ĐỊA LÝ - KHÍ HẬU VIỆT NAM
+
+Khí hậu Việt Nam mang tính chất nhiệt đới ẩm gió mùa.
+
+Đặc điểm:
+• Nhiệt độ trung bình năm tương đối cao.
+• Lượng mưa lớn.
+• Độ ẩm cao.
+• Có sự phân hóa theo mùa và theo vùng.
+
+Khí hậu ảnh hưởng lớn đến sản xuất nông nghiệp và đời sống.`
+},
+
+{
+keys:["dân số"],
+answer:`🌏 ĐỊA LÝ - DÂN SỐ
+
+Một số nội dung cần chú ý:
+
+• Quy mô dân số.
+• Cơ cấu dân số.
+• Phân bố dân cư.
+• Gia tăng dân số.
+• Đô thị hóa.
+
+Dân số tác động đến nguồn lao động, thị trường tiêu thụ và phát triển kinh tế.`
+},
+
+/* ================= TIN ================= */
+
+{
+keys:["html"],
+answer:`💻 TIN HỌC - HTML
+
+HTML là ngôn ngữ đánh dấu siêu văn bản, dùng để xây dựng cấu trúc trang web.
+
+Một số thẻ cơ bản:
+
+• <h1>: Tiêu đề.
+• <p>: Đoạn văn.
+• <img>: Hình ảnh.
+• <a>: Liên kết.
+• <button>: Nút bấm.
+• <div>: Khối nội dung.
+
+HTML kết hợp với CSS và JavaScript để xây dựng website.`
+},
+
+{
+keys:["css"],
+answer:`💻 TIN HỌC - CSS
+
+CSS là ngôn ngữ dùng để thiết kế giao diện trang web.
+
+Ví dụ:
+
+color: red;
+background: white;
+font-size: 20px;
+border-radius: 10px;
+
+CSS giúp trang web đẹp hơn, dễ nhìn và phù hợp với nhiều thiết bị.`
+},
+
+{
+keys:["javascript"],
+answer:`💻 TIN HỌC - JAVASCRIPT
+
+JavaScript là ngôn ngữ lập trình giúp trang web có tính tương tác.
+
+Ví dụ:
+
+let a = 5;
+let b = 3;
+
+console.log(a + b);
+
+Một số ứng dụng:
+• Xử lý nút bấm.
+• Tạo trò chơi.
+• Làm trắc nghiệm.
+• Xử lý dữ liệu.
+• Xây dựng chatbot đơn giản.`
+},
+
+{
+keys:["mạng máy tính","network"],
+answer:`💻 TIN HỌC - MẠNG MÁY TÍNH
+
+Mạng máy tính là hệ thống các thiết bị được kết nối để trao đổi dữ liệu và chia sẻ tài nguyên.
+
+Một số loại mạng:
+• LAN: Mạng cục bộ.
+• MAN: Mạng đô thị.
+• WAN: Mạng diện rộng.
+
+Internet là mạng máy tính toàn cầu.`
+},
+
+/* ================= KỸ NĂNG CHUNG ================= */
+
+{
+keys:["xin chào","hello","chào bạn"],
+answer:"Xin chào! 👋 Mình là StudyGo AI. Bạn muốn học môn nào hôm nay?"
+},
+
+{
+keys:["bạn tên gì","tên bạn"],
+answer:"Mình là StudyGo AI ✦ Trợ lý học tập của website StudyGo!"
+},
+
+{
+keys:["cảm ơn"],
+answer:"Không có gì! Chúc bạn học tập thật tốt và đạt kết quả cao nhé! 💚"
+},
+
+{
+keys:["học tập hiệu quả","cách học"],
+answer:`📚 BÍ QUYẾT HỌC TẬP
+
+1. Lập kế hoạch học tập.
+2. Chia nhỏ kiến thức.
+3. Học đi đôi với thực hành.
+4. Tự kiểm tra sau mỗi bài.
+5. Ôn tập định kỳ.
+6. Nghỉ ngơi hợp lý.
+
+Hãy duy trì thói quen học tập đều đặn nhé!`
+}
+
+];
+
+/* XỬ LÝ CÂU HỎI */
+
+function getAnswer(question) {
+
+    const q = question.toLowerCase().trim();
+
+    // Tìm câu trả lời phù hợp
+    for(const item of knowledge) {
+
+        if(item.keys.some(key => q.includes(key))) {
+            return item.answer;
+        }
+
+    }
+
+    // Nhận diện môn học
+    if(q.includes("toán")) {
+        return `📐 TOÁN HỌC
+
+Mình có thể hỗ trợ:
+• Đạo hàm.
+• Nguyên hàm, tích phân.
+• Vectơ trong không gian.
+• Xác suất.
+• Khảo sát hàm số.
+
+Bạn hãy nêu rõ dạng bài cần tìm hiểu nhé!`;
+    }
+
+    if(q.includes("văn")) {
+        return `📖 NGỮ VĂN
+
+Mình có thể hỗ trợ:
+• Nghị luận xã hội.
+• Nghị luận văn học.
+• Phân tích tác phẩm.
+• Biện pháp tu từ.
+• Tóm tắt văn bản.
+
+Bạn muốn tìm hiểu nội dung nào?`;
+    }
+
+    if(q.includes("anh")) {
+        return `🇬🇧 TIẾNG ANH
+
+Mình có thể hỗ trợ:
+• Ngữ pháp.
+• Từ vựng.
+• Đọc hiểu.
+• Viết câu.
+• Dịch thuật.
+
+Hãy nhập nội dung cụ thể nhé!`;
+    }
+
+    if(q.includes("lý")) {
+        return `⚡ VẬT LÝ
+
+Mình có thể hỗ trợ:
+• Cơ học.
+• Nhiệt học.
+• Khí lý tưởng.
+• Điện học.
+• Công thức vật lý.
+
+Bạn muốn hỏi phần nào?`;
+    }
+
+    if(q.includes("hóa")) {
+        return `🧪 HÓA HỌC
+
+Mình có thể hỗ trợ:
+• Este.
+• Amin.
+• Polymer.
+• Phản ứng hóa học.
+• Hóa hữu cơ.
+
+Bạn muốn học phần nào?`;
+    }
+
+    if(q.includes("sinh")) {
+        return `🧬 SINH HỌC
+
+Mình có thể hỗ trợ:
+• DNA và RNA.
+• Di truyền học.
+• Đột biến gene.
+• Tiến hóa.
+• Sinh thái học.
+
+Bạn muốn tìm hiểu phần nào?`;
+    }
+
+    if(q.includes("sử")) {
+        return `🏛️ LỊCH SỬ
+
+Mình có thể hỗ trợ:
+• Lịch sử Việt Nam.
+• Lịch sử thế giới.
+• Các cuộc kháng chiến.
+• Công cuộc đổi mới.
+• Các sự kiện lịch sử quan trọng.
+
+Bạn muốn hỏi sự kiện nào?`;
+    }
+
+    if(q.includes("địa")) {
+        return `🌏 ĐỊA LÝ
+
+Mình có thể hỗ trợ:
+• Địa lý tự nhiên.
+• Địa lý dân cư.
+• Địa lý kinh tế.
+• Các vùng kinh tế.
+• Địa lý Việt Nam.
+
+Bạn muốn tìm hiểu phần nào?`;
+    }
+
+    if(q.includes("tin")) {
+        return `💻 TIN HỌC
+
+Mình có thể hỗ trợ:
+• HTML.
+• CSS.
+• JavaScript.
+• Mạng máy tính.
+• Trí tuệ nhân tạo.
+• An toàn thông tin.
+
+Bạn muốn tìm hiểu nội dung nào?`;
+    }
+
+    return `🤔 Mình chưa tìm thấy câu trả lời phù hợp.
+
+Bạn có thể thử:
+• Nêu tên môn học.
+• Ghi rõ chủ đề kiến thức.
+• Đặt câu hỏi ngắn gọn và cụ thể hơn.
+
+Mình hiện đang sử dụng ngân hàng kiến thức có sẵn của StudyGo AI.`;
+}
+
+/* GỬI TIN NHẮN */
+
+function sendMessage() {
+
+    const question = input.value.trim();
+
+    if(!question) return;
+
+    addMessage(question,"user");
+
+    input.value = "";
+
+    setTimeout(() => {
+        addMessage(getAnswer(question),"bot");
+    },350);
+
+}
+</script>
+
+</body>
+</html>
